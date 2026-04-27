@@ -2,6 +2,12 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApp", "WebApp\WebApp.csproj", "{957C7913-15D9-4E2F-8B18-AE0845582931}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application.csproj", "{260ACCF0-BD85-47F8-A936-5B96093A69B8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Infrastructure\Infrastructure.csproj", "{BC26FD56-292F-45B3-934C-59201307B883}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{353B6D43-961C-4DD6-B935-E2801474DE84}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +18,17 @@ Global
 		{957C7913-15D9-4E2F-8B18-AE0845582931}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{957C7913-15D9-4E2F-8B18-AE0845582931}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{957C7913-15D9-4E2F-8B18-AE0845582931}.Release|Any CPU.Build.0 = Release|Any CPU
+		{260ACCF0-BD85-47F8-A936-5B96093A69B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{260ACCF0-BD85-47F8-A936-5B96093A69B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{260ACCF0-BD85-47F8-A936-5B96093A69B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{260ACCF0-BD85-47F8-A936-5B96093A69B8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC26FD56-292F-45B3-934C-59201307B883}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC26FD56-292F-45B3-934C-59201307B883}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC26FD56-292F-45B3-934C-59201307B883}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC26FD56-292F-45B3-934C-59201307B883}.Release|Any CPU.Build.0 = Release|Any CPU
+		{353B6D43-961C-4DD6-B935-E2801474DE84}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{353B6D43-961C-4DD6-B935-E2801474DE84}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{353B6D43-961C-4DD6-B935-E2801474DE84}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{353B6D43-961C-4DD6-B935-E2801474DE84}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

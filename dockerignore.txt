@@ -1,0 +1,53 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+*.iml
+
+# User-specific files
+*.rsuser
+*.sln.docstates
+
+# NuGet Packages
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+
+# Docker
+docker-compose.override.yml
+
+# Local configuration
+appsettings.Development.json
+appsettings.Local.json
+*.local.json
+
+# Logs
+[Ll]ogs/
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+README.md
+*.md

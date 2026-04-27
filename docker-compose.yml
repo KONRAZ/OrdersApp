@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # PostgreSQL
+  postgres:
+    image: postgres:16-alpine
+    container_name: orders-postgres
+    environment:
+      POSTGRES_DB: OrdersService
+      POSTGRES_USER: OrdersUser
+      POSTGRES_PASSWORD: OrdersUserPassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U OrdersUser -d OrdersService"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - orders-network
+
+  # Orders-Service
+  orders-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: orders-api
+    environment:
+      ConnectionStrings__OrdersDb: "Host=postgres;Port=5432;Database=OrdersService;Username=OrdersUser;Password=OrdersUserPassword"
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: "http://+:80"
+    ports:
+      - "5000:80"
+    volumes:
+      - ./WebApp/appsettings.json:/app/appsettings.json:ro
+      - ./WebApp/appsettings.Production.json:/app/appsettings.Production.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - orders-network
+    restart: on-failure
+
+volumes:
+  postgres_data:
+
+networks:
+  orders-network:
+    driver: bridge

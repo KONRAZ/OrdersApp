@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Application.DTOs;
 using Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +10,7 @@ namespace WebApp.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/orders")]
+[ExcludeFromCodeCoverage]
 public class OrdersController : ControllerBase
 {
     private readonly IOrderService _orderService;

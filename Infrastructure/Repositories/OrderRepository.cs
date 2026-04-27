@@ -1,9 +1,11 @@
+using System.Diagnostics.CodeAnalysis;
 using Domain.Entities;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
+[ExcludeFromCodeCoverage]
 /// <inheritdoc cref="IOrderRepository"/>
 public class OrderRepository : IOrderRepository
 {

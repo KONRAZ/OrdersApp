@@ -90,12 +90,12 @@ export const validateOrderForm = (formData) => {
   }
 
   // Валидация веса груза
-  const cargoWeightErrors = validateField(formData.cargoWeight, [
+  const weightErrors = validateField(formData.weight, [
     { type: VALIDATION_RULES.REQUIRED },
     { type: VALIDATION_RULES.POSITIVE_NUMBER }
   ]);
-  if (cargoWeightErrors.length > 0) {
-    errors.cargoWeight = cargoWeightErrors;
+  if (weightErrors.length > 0) {
+    errors.weight = weightErrors;
   }
 
   // Валидация даты забора
@@ -104,10 +104,8 @@ export const validateOrderForm = (formData) => {
   ]);
   if (pickupDateErrors.length > 0) {
     errors.pickupDate = pickupDateErrors;
-  }
-
-  // Проверка, что дата не в прошлом
-  if (formData.pickupDate) {
+  } else if (formData.pickupDate) {
+    // Проверка, что дата не в прошлом (сегодня разрешена)
     const pickupDate = new Date(formData.pickupDate);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -115,6 +113,7 @@ export const validateOrderForm = (formData) => {
     if (pickupDate < today) {
       errors.pickupDate = ['Дата забора не может быть в прошлом'];
     }
+    // Разрешаем сегодняшнюю и будущую даты
   }
 
   return {

@@ -4,6 +4,7 @@ import TwoColumnLayout from './components/common/TwoColumnLayout/TwoColumnLayout
 import OrderList from './components/OrderList/OrderList';
 import OrderForm from './components/OrderForm/OrderForm';
 import Button from './components/common/Button/Button';
+import ApiStatus from './components/common/ApiStatus/ApiStatus';
 import { useOrders } from './hooks/useOrders';
 import './App.css'
 
@@ -69,14 +70,17 @@ function App() {
   );
 
   return (
-    <Layout headerAction={headerAction}>
-      <TwoColumnLayout
-        leftColumn={leftColumn}
-        rightColumn={rightColumn}
-        leftColumnWidth="40%"
-        rightColumnWidth="60%"
-      />
-    </Layout>
+    <>
+      <ApiStatus />
+      <Layout headerAction={headerAction}>
+        <TwoColumnLayout
+          leftColumn={leftColumn}
+          rightColumn={rightColumn}
+          leftColumnWidth="40%"
+          rightColumnWidth="60%"
+        />
+      </Layout>
+    </>
   );
 }
 

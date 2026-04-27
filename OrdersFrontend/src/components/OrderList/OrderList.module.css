@@ -27,6 +27,23 @@
   color: var(--gray-500);
 }
 
+.columnHeaders {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+  flex-shrink: 0;
+}
+
+.columnHeader {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--gray-600);
+  text-align: left;
+}
+
 .listContainer {
   flex: 1;
   overflow: hidden;
@@ -85,15 +102,17 @@
 }
 
 .orderItem {
-  display: flex;
-  align-items: center;
-  padding: 0.75rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
   margin-bottom: 0.5rem;
   border: 1px solid var(--gray-200);
   border-radius: var(--border-radius-md);
   cursor: pointer;
   transition: all var(--transition-fast);
   background-color: var(--white);
+  align-items: center;
 }
 
 .orderItem:hover {

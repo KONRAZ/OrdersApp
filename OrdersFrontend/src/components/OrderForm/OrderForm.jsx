@@ -17,7 +17,7 @@ const OrderForm = ({
     senderAddress: '',
     recipientCity: '',
     recipientAddress: '',
-    cargoWeight: '',
+    weight: '',
     pickupDate: ''
   });
   
@@ -33,7 +33,7 @@ const OrderForm = ({
         senderAddress: '',
         recipientCity: '',
         recipientAddress: '',
-        cargoWeight: '',
+        weight: '',
         pickupDate: ''
       });
       setErrors({});
@@ -75,11 +75,32 @@ const OrderForm = ({
     if (!validation.isValid) {
       setErrors(validation.errors);
       
-      // Показываем первую ошибку в уведомлении
-      const firstError = Object.values(validation.errors)[0];
-      if (firstError && firstError.length > 0) {
-        showNotification(firstError[0]);
-      }
+      // Показываем первую ошибку с указанием поля
+      const firstField = Object.keys(validation.errors)[0];
+      const firstError = validation.errors[firstField][0];
+      
+      // Получаем название поля из label формы
+        const fieldLabels = {
+          senderCity: 'Город отправителя',
+          senderAddress: 'Адрес отправителя', 
+          recipientCity: 'Город получателя',
+          recipientAddress: 'Адрес получателя',
+          weight: 'Вес груза',
+          pickupDate: 'Дата забора груза'
+        };
+        
+        const fieldLabel = fieldLabels[firstField] || firstField;
+        showNotification(`${fieldLabel}: ${firstError}`);
+      
+      // Скролл к первому полю с ошибкой
+      setTimeout(() => {
+        const errorField = document.getElementById(firstField);
+        if (errorField) {
+          errorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          errorField.focus();
+        }
+      }, 100);
+      
       return;
     }
     
@@ -89,7 +110,7 @@ const OrderForm = ({
       // Подготовка данных для отправки
       const orderDataToSave = {
         ...formData,
-        cargoWeight: parseFloat(formData.cargoWeight)
+        weight: parseFloat(formData.weight)
       };
       
       await onSave(orderDataToSave);
@@ -179,15 +200,15 @@ const OrderForm = ({
               />
               
               <Input
-                id="cargoWeight"
-                name="cargoWeight"
+                id="weight"
+                name="weight"
                 label="Вес груза (кг)"
                 type="number"
                 step="0.1"
                 min="0.1"
-                value={formData.cargoWeight}
+                value={formData.weight}
                 onChange={handleInputChange}
-                error={errors.cargoWeight?.[0]}
+                error={errors.weight?.[0]}
                 required
                 disabled={isSubmitting}
               />
@@ -197,12 +218,12 @@ const OrderForm = ({
                 name="pickupDate"
                 label="Дата забора груза"
                 type="date"
+                min={new Date().toISOString().split('T')[0]} // Минимальная дата - сегодня
                 value={formData.pickupDate}
                 onChange={handleInputChange}
                 error={errors.pickupDate?.[0]}
                 required
                 disabled={isSubmitting}
-                min={new Date().toISOString().split('T')[0]} // Минимальная дата - сегодня
               />
             </div>
             
@@ -224,20 +245,20 @@ const OrderForm = ({
               <div className={styles.orderDetails}>
                 <div className={styles.orderInfo}>
                   <div className={styles.infoHeader}>
-                    <h3 className={styles.orderNumber}>{orderData.orderNumber}</h3>
+                    <h3 className={styles.orderNumber}>{orderData.formattedOrderNumber}</h3>
                     <span className={styles.orderStatus}>Создан</span>
                   </div>
                   <div className={styles.infoDates}>
                     <div className={styles.dateItem}>
                       <span className={styles.dateLabel}>Дата создания:</span>
                       <span className={styles.dateValue}>
-                        {new Date(orderData.createdAt).toLocaleDateString('ru-RU')}
+                        {orderData.formattedCreatedAt}
                       </span>
                     </div>
                     <div className={styles.dateItem}>
                       <span className={styles.dateLabel}>Дата забора:</span>
                       <span className={styles.dateValue}>
-                        {new Date(orderData.pickupDate).toLocaleDateString('ru-RU')}
+                        {orderData.formattedPickupDate}
                       </span>
                     </div>
                   </div>
@@ -279,7 +300,7 @@ const OrderForm = ({
                   <div className={styles.cargoDetails}>
                     <div className={styles.cargoItem}>
                       <span className={styles.cargoLabel}>Вес груза:</span>
-                      <span className={styles.cargoValue}>{orderData.cargoWeight} кг</span>
+                      <span className={styles.cargoValue}>{orderData.weight} кг</span>
                     </div>
                   </div>
                 </div>

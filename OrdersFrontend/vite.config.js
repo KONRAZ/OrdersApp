@@ -12,5 +12,11 @@ export default defineConfig({
         changeOrigin: true
       }
     }
+  },
+  // Для продакшн сборки в Docker
+  base: '/',
+  build: {
+    outDir: 'dist',
+    assetsDir: 'assets'
   }
 })

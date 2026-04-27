@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  # PostgreSQL
+  postgres:
+    image: postgres:16-alpine
+    container_name: orders-postgres
+    environment:
+      POSTGRES_DB: OrdersService
+      POSTGRES_USER: OrdersUser
+      POSTGRES_PASSWORD: OrdersUserPassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U OrdersUser -d OrdersService"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - orders-network
+
+  # Orders Backend API
+  orders-api:
+    build:
+      context: ./OrdersBackend
+      dockerfile: Dockerfile
+    container_name: orders-api
+    environment:
+      ConnectionStrings__OrdersDb: "Host=postgres;Port=5432;Database=OrdersService;Username=OrdersUser;Password=OrdersUserPassword"
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: "http://+:80"
+    ports:
+      - "5000:80"
+    volumes:
+      - ./OrdersBackend/WebApp/appsettings.json:/app/appsettings.json:ro
+      - ./OrdersBackend/WebApp/appsettings.Production.json:/app/appsettings.Production.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - orders-network
+    restart: on-failure
+
+  # Orders Frontend
+  orders-frontend:
+    build:
+      context: ./OrdersFrontend
+      dockerfile: Dockerfile
+    container_name: orders-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      orders-api:
+        condition: service_started
+    networks:
+      - orders-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  postgres_data:
+
+networks:
+  orders-network:
+    driver: bridge

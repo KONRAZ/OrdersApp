@@ -31,6 +31,14 @@ const OrderList = ({ orders, onOrderSelect, selectedOrderId, loading }) => {
           <span className={styles.count}>({orders.length})</span>
         </h2>
       </div>
+      
+      {/* Подзаголовки колонок */}
+      <div className={styles.columnHeaders}>
+        <div className={`${styles.columnHeader} ${styles.orderNumber}`}>Номер заказа</div>
+        <div className={`${styles.columnHeader} ${styles.orderDate}`}>Дата заказа</div>
+        <div className={`${styles.columnHeader} ${styles.pickupDate}`}>Дата забора груза</div>
+      </div>
+      
       <div className={styles.listContainer}>
         {orders.length === 0 ? (
           <div className={styles.emptyState}>
@@ -55,13 +63,13 @@ const OrderList = ({ orders, onOrderSelect, selectedOrderId, loading }) => {
                   onClick={() => onOrderSelect(order.id)}
                 >
                   <div className={styles.orderNumber}>
-                    {order.orderNumber}
+                    {order.formattedOrderNumber}
                   </div>
                   <div className={styles.orderDate}>
-                    {formatDate(order.createdAt)}
+                    {order.formattedCreatedAt}
                   </div>
                   <div className={styles.pickupDate}>
-                    {formatDate(order.pickupDate)}
+                    {order.formattedPickupDate}
                   </div>
                 </div>
               ))}

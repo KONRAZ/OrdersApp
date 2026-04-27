@@ -1,0 +1,67 @@
+.twoColumnLayout {
+  display: flex;
+  gap: 1.5rem;
+  height: 100%;
+  min-height: 0; /* Важно для правильного скроллинга */
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* Адаптивность для планшетов */
+@media (max-width: 1024px) {
+  .twoColumnLayout {
+    gap: 1rem;
+  }
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .twoColumnLayout {
+    flex-direction: column;
+    gap: 1rem;
+    height: auto;
+  }
+  
+  .leftColumn,
+  .rightColumn {
+    flex: 1 1 auto !important;
+    min-height: 400px;
+  }
+  
+  .leftColumn {
+    max-height: 50vh;
+  }
+  
+  .rightColumn {
+    min-height: 400px;
+  }
+}
+
+/* Адаптивность для маленьких мобильных */
+@media (max-width: 480px) {
+  .twoColumnLayout {
+    gap: 0.75rem;
+  }
+  
+  .leftColumn,
+  .rightColumn {
+    min-height: 350px;
+    border-radius: var(--border-radius-md);
+  }
+}

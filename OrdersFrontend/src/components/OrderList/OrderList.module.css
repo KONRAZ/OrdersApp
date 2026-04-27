@@ -1,0 +1,149 @@
+.orderList {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--gray-200);
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.listContainer {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--gray-500);
+  font-size: var(--font-size-base);
+}
+
+.ordersList {
+  height: 100%;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.orderItem {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background-color: var(--white);
+}
+
+.orderItem:hover {
+  background-color: var(--gray-50);
+  border-color: var(--gray-300);
+  transform: translateX(2px);
+}
+
+.orderItem.selected {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-color: var(--primary-color);
+}
+
+.orderItem.selected:hover {
+  background-color: var(--primary-hover);
+  transform: translateX(0);
+}
+
+.orderNumber {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  flex: 0 0 auto;
+  min-width: 80px;
+}
+
+.orderDate {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  text-align: center;
+  color: var(--gray-600);
+}
+
+.orderItem.selected .orderDate {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.pickupDate {
+  font-size: var(--font-size-sm);
+  flex: 0 0 auto;
+  text-align: right;
+  color: var(--gray-700);
+  font-weight: 500;
+}
+
+.orderItem.selected .pickupDate {
+  color: var(--white);
+}
+
+/* Стили для скроллбара */
+.ordersList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ordersList::-webkit-scrollbar-track {
+  background: var(--gray-100);
+  border-radius: 3px;
+}
+
+.ordersList::-webkit-scrollbar-thumb {
+  background: var(--gray-400);
+  border-radius: 3px;
+}
+
+.ordersList::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-500);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .header {
+    padding: 0.75rem 1rem;
+  }
+  
+  .title {
+    font-size: var(--font-size-base);
+  }
+  
+  .orderItem {
+    padding: 0.5rem 0.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  
+  .orderNumber {
+    min-width: auto;
+  }
+  
+  .orderDate {
+    text-align: left;
+  }
+  
+  .pickupDate {
+    text-align: left;
+  }
+}

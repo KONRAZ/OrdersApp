@@ -1,5 +1,6 @@
 ﻿using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace Infrastructure.Data;
 
@@ -13,6 +14,11 @@ public class ApplicationDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Конвертер DateTime для PostgreSQL (UTC)
+        var dateTimeToUtcConverter = new ValueConverter<DateTime, DateTime>(
+            v => v.ToUniversalTime(),
+            v => DateTime.SpecifyKind(v, DateTimeKind.Utc));
+        
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.Entity<Order>(entity =>
@@ -43,10 +49,12 @@ public class ApplicationDbContext : DbContext
                 .HasPrecision(10, 2);
             
             entity.Property(e => e.PickupDate)
-                .IsRequired();
+                .IsRequired()
+                .HasConversion(dateTimeToUtcConverter);
             
             entity.Property(e => e.CreatedAt)
-                .IsRequired();
+                .IsRequired()
+                .HasConversion(dateTimeToUtcConverter);
             
             entity.HasIndex(e => e.OrderNumber)
                 .IsUnique();

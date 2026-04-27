@@ -1,4 +1,4 @@
-﻿using Domain.Entities;
+using Domain.Entities;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,43 +7,54 @@ namespace Infrastructure.Repositories;
 /// <inheritdoc cref="IOrderRepository"/>
 public class OrderRepository : IOrderRepository
 {
-    private readonly ApplicationDbContext _context;
+    private readonly Func<ApplicationDbContext> _contextFactory;
 
-    public OrderRepository(ApplicationDbContext context)
+    /// <summary>
+    /// .ctor
+    /// </summary>
+    /// <param name="contextFactory"></param>
+    public OrderRepository(IDbContextFactory<ApplicationDbContext> contextFactory)
     {
-        _context = context;
+        _contextFactory = () => contextFactory.CreateDbContext();
     }
 
     /// <inheritdoc/>
-    public async Task<Order> AddAsync(Order order)
+    public async Task<Order> AddAsync(Order order, CancellationToken cancellationToken)
     {
-        await _context.Orders.AddAsync(order);
-        await _context.SaveChangesAsync();
+        await using var context = _contextFactory();
+        var orderNumber = await GenerateOrderNumber(context, cancellationToken);
+        order.SetOrderNumber(orderNumber);
+        
+        await context.Orders.AddAsync(order, cancellationToken);
+        await context.SaveChangesAsync(cancellationToken);
         return order;
     }
 
     /// <inheritdoc/>
-    public async Task<Order?> GetByIdAsync(int id)
+    public async Task<Order?> GetByIdAsync(int id, CancellationToken cancellationToken)
     {
-        return await _context.Orders.FindAsync(id);
+        await using var context = _contextFactory(); 
+        return await context.Orders.FindAsync(id, cancellationToken);
     }
 
     /// <inheritdoc/>
-    public async Task<IEnumerable<Order>> GetAllAsync()
+    public async Task<IEnumerable<Order>> GetAllAsync(CancellationToken cancellationToken)
     {
-        return await _context.Orders
+        await using var context = _contextFactory(); 
+        return await context.Orders
             .OrderByDescending(o => o.CreatedAt)
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
     }
     
-    /// <inheritdoc/>
-    public async Task<long> GenerateOrderNumber()
+    private static async Task<long> GenerateOrderNumber(ApplicationDbContext context, CancellationToken cancellationToken)
     {
-        var seq = await _context.Database
-            .SqlQueryRaw<long>("SELECT nextval('OrderSeq')")
-            .FirstAsync();
-            
-        // Префикс меняется ежегодно
+        var connection = context.Database.GetDbConnection();
+        await connection.OpenAsync(cancellationToken);
+        
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT nextval('\"OrderSeq\"')";
+        
+        var seq = (long)(await command.ExecuteScalarAsync(cancellationToken) ?? throw new InvalidOperationException());
         return (DateTime.UtcNow.Year % 100 * 1000000000000L) + seq;
     }
 }

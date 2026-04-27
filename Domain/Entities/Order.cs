@@ -59,22 +59,22 @@ public class Order
         RecipientAddress = recipientAddress ?? throw new ArgumentNullException(nameof(recipientAddress));
         
         if (string.IsNullOrWhiteSpace(SenderCity))
-            throw new ArgumentException("Sender city cannot be empty", nameof(senderCity));
+            throw new ArgumentException("Sender city cannot be empty");
         if (string.IsNullOrWhiteSpace(SenderAddress))
-            throw new ArgumentException("Sender address cannot be empty", nameof(senderAddress));
+            throw new ArgumentException("Sender address cannot be empty");
         if (string.IsNullOrWhiteSpace(RecipientCity))
-            throw new ArgumentException("Recipient city cannot be empty", nameof(recipientCity));
+            throw new ArgumentException("Recipient city cannot be empty");
         if (string.IsNullOrWhiteSpace(RecipientAddress))
-            throw new ArgumentException("Recipient address cannot be empty", nameof(recipientAddress));
+            throw new ArgumentException("Recipient address cannot be empty");
         
         if (weight <= 0)
-            throw new ArgumentException("Weight must be positive", nameof(weight));
+            throw new ArgumentException("Weight must be positive");
         
         if (pickupDate < DateTime.UtcNow)
-            throw new ArgumentException("Pickup date cannot be in the past", nameof(pickupDate));
+            throw new ArgumentException("Pickup date cannot be in the past");
         
         Weight = weight;
-        PickupDate = pickupDate;
+        PickupDate = pickupDate.Kind == DateTimeKind.Unspecified ? DateTime.SpecifyKind(pickupDate, DateTimeKind.Utc) : pickupDate.ToUniversalTime();
         CreatedAt = DateTime.UtcNow;
     }
 

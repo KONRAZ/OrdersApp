@@ -11,26 +11,23 @@ public interface IOrderRepository
     /// Добавить Заказ
     /// </summary>
     /// <param name="order"></param>
+    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<Order> AddAsync(Order order);
-    
+    Task<Order> AddAsync(Order order, CancellationToken cancellationToken);
+
     /// <summary>
     /// Получить заказ по id
     /// </summary>
     /// <param name="id"></param>
+    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<Order?> GetByIdAsync(int id);
+    Task<Order?> GetByIdAsync(int id, CancellationToken cancellationToken);
     
     /// <summary>
     /// Получить все заказы
     /// TODO таскать заказытолько за ограниченный интервал или с пагинацией, иначе риск OOM
     /// </summary>
+    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<IEnumerable<Order>> GetAllAsync();
-
-    /// <summary>
-    /// Генерация номера заказа
-    /// </summary>
-    /// <returns></returns>
-    Task<long> GenerateOrderNumber();
+    Task<IEnumerable<Order>> GetAllAsync(CancellationToken cancellationToken);
 }

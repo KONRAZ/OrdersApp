@@ -14,11 +14,8 @@ public class OrderService : IOrderService
         _orderRepository = orderRepository;
     }
 
-    public async Task<OrderDto> CreateOrderAsync(CreateOrderDto createOrderDto)
+    public async Task<OrderDto> CreateOrderAsync(CreateOrderDto createOrderDto, CancellationToken cancellationToken)
     {
-        // Генерируем номер заказа
-        var orderNumber = await _orderRepository.GenerateOrderNumber();
-        
         var order = new Order(
             createOrderDto.SenderCity,
             createOrderDto.SenderAddress,
@@ -27,24 +24,21 @@ public class OrderService : IOrderService
             createOrderDto.Weight,
             createOrderDto.PickupDate
         );
-        
-        // Устанавливаем номер заказа
-        order.SetOrderNumber(orderNumber);
 
-        var createdOrder = await _orderRepository.AddAsync(order);
+        var createdOrder = await _orderRepository.AddAsync(order, cancellationToken);
 
         return MapToOrderDto(createdOrder);
     }
 
-    public async Task<IEnumerable<OrderDto>> GetAllOrdersAsync()
+    public async Task<IEnumerable<OrderDto>> GetAllOrdersAsync(CancellationToken cancellationToken)
     {
-        var orders = await _orderRepository.GetAllAsync();
+        var orders = await _orderRepository.GetAllAsync(cancellationToken);
         return orders.Select(MapToOrderDto);
     }
 
-    public async Task<OrderDto?> GetOrderByIdAsync(int id)
+    public async Task<OrderDto?> GetOrderByIdAsync(int id, CancellationToken cancellationToken)
     {
-        var order = await _orderRepository.GetByIdAsync(id);
+        var order = await _orderRepository.GetByIdAsync(id, cancellationToken);
         return order != null ? MapToOrderDto(order) : null;
     }
 

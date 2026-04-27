@@ -1,6 +1,5 @@
 import api from './api';
 
-// Моковые данные для разработки, пока API не готов
 const mockOrders = [
   {
     id: 1,
@@ -23,6 +22,116 @@ const mockOrders = [
     cargoWeight: 12.0,
     pickupDate: '2024-01-16',
     createdAt: '2024-01-11T14:30:00Z'
+  },
+  {
+    id: 3,
+    orderNumber: 'ORD-003',
+    senderCity: 'Екатеринбург',
+    senderAddress: 'ул. Малышева, 30',
+    recipientCity: 'Челябинск',
+    recipientAddress: 'пр. Ленина, 45',
+    cargoWeight: 8.2,
+    pickupDate: '2024-01-17',
+    createdAt: '2024-01-12T09:15:00Z'
+  },
+  {
+    id: 4,
+    orderNumber: 'ORD-004',
+    senderCity: 'Новосибирск',
+    senderAddress: 'ул. Красный проспект, 100',
+    recipientCity: 'Омск',
+    recipientAddress: 'ул. Ленина, 5',
+    cargoWeight: 15.7,
+    pickupDate: '2024-01-18',
+    createdAt: '2024-01-13T16:45:00Z'
+  },
+  {
+    id: 5,
+    orderNumber: 'ORD-005',
+    senderCity: 'Ростов-на-Дону',
+    senderAddress: 'ул. Пушкинская, 20',
+    recipientCity: 'Краснодар',
+    recipientAddress: 'ул. Красная, 150',
+    cargoWeight: 6.3,
+    pickupDate: '2024-01-19',
+    createdAt: '2024-01-14T11:20:00Z'
+  },
+  {
+    id: 6,
+    orderNumber: 'ORD-006',
+    senderCity: 'Самара',
+    senderAddress: 'ул. Молодогвардейская, 75',
+    recipientCity: 'Уфа',
+    recipientAddress: 'пр. Октября, 10',
+    cargoWeight: 9.8,
+    pickupDate: '2024-01-20',
+    createdAt: '2024-01-15T13:00:00Z'
+  },
+  {
+    id: 7,
+    orderNumber: 'ORD-007',
+    senderCity: 'Воронеж',
+    senderAddress: 'ул. Плехановская, 35',
+    recipientCity: 'Волгоград',
+    recipientAddress: 'пр. Ленина, 25',
+    cargoWeight: 11.4,
+    pickupDate: '2024-01-21',
+    createdAt: '2024-01-16T08:30:00Z'
+  },
+  {
+    id: 8,
+    orderNumber: 'ORD-008',
+    senderCity: 'Пермь',
+    senderAddress: 'ул. Ленина, 50',
+    recipientCity: 'Ижевск',
+    recipientAddress: 'ул. Удмуртская, 85',
+    cargoWeight: 7.1,
+    pickupDate: '2024-01-22',
+    createdAt: '2024-01-17T15:10:00Z'
+  },
+  {
+    id: 9,
+    orderNumber: 'ORD-009',
+    senderCity: 'Саратов',
+    senderAddress: 'ул. Московская, 40',
+    recipientCity: 'Тольятти',
+    recipientAddress: 'пр. Ленина, 60',
+    cargoWeight: 4.9,
+    pickupDate: '2024-01-23',
+    createdAt: '2024-01-18T10:45:00Z'
+  },
+  {
+    id: 10,
+    orderNumber: 'ORD-010',
+    senderCity: 'Тюмень',
+    senderAddress: 'ул. Республики, 15',
+    recipientCity: 'Ханты-Мансийск',
+    recipientAddress: 'ул. Мира, 30',
+    cargoWeight: 13.6,
+    pickupDate: '2024-01-24',
+    createdAt: '2024-01-19T14:20:00Z'
+  },
+  {
+    id: 11,
+    orderNumber: 'ORD-011',
+    senderCity: 'Иркутск',
+    senderAddress: 'ул. Карла Маркса, 20',
+    recipientCity: 'Улан-Удэ',
+    recipientAddress: 'ул. Смолина, 10',
+    cargoWeight: 8.8,
+    pickupDate: '2024-01-25',
+    createdAt: '2024-01-20T09:55:00Z'
+  },
+  {
+    id: 12,
+    orderNumber: 'ORD-012',
+    senderCity: 'Хабаровск',
+    senderAddress: 'ул. Муравьева-Амурского, 5',
+    recipientCity: 'Владивосток',
+    recipientAddress: 'ул. Светланская, 100',
+    cargoWeight: 16.2,
+    pickupDate: '2024-01-26',
+    createdAt: '2024-01-21T12:30:00Z'
   }
 ];
 

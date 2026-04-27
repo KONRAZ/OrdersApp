@@ -5,8 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-[ExcludeFromCodeCoverage]
 /// <inheritdoc cref="IOrderRepository"/>
+[ExcludeFromCodeCoverage]
 public class OrderRepository : IOrderRepository
 {
     private readonly Func<ApplicationDbContext> _contextFactory;

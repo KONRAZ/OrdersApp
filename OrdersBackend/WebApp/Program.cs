@@ -18,15 +18,15 @@ builder.Services.AddControllers(options =>
     options.SuppressModelStateInvalidFilter = true; // Отключить встроенный фильтр
 });
 
+// Register repositories
 builder.Services.AddDbContextFactory<ApplicationDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("OrdersDb")));
-
-// Register repositories
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 
 // Register services
 builder.Services.AddScoped<IOrderService, OrderService>();
 
+// Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {

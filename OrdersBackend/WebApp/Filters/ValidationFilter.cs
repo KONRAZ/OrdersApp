@@ -4,31 +4,29 @@ using WebApp.Responses;
 
 namespace WebApp.Filters;
 
+/// <summary>
+/// Фильтр для отлова ошибок валидации
+/// </summary>
 public class ValidationFilter : IActionFilter
 {
     public void OnActionExecuting(ActionExecutingContext context)
     {
-        if (!context.ModelState.IsValid)
+        if (context.ModelState.IsValid) return;
+        var errors = context.ModelState.Values
+            .SelectMany(v => v.Errors)
+            .Select(e => e.ErrorMessage)
+            .ToArray();
+
+        var errorResponse = new ErrorResponse
         {
-            var errors = context.ModelState.Values
-                .SelectMany(v => v.Errors)
-                .Select(e => e.ErrorMessage)
-                .ToArray();
+            StatusCode = 400,
+            Type = "ValidationError",
+            Message = "Validation failed",
+            Errors = errors
+        };
 
-            var errorResponse = new ErrorResponse
-            {
-                StatusCode = 400,
-                Type = "ValidationError",
-                Message = "Validation failed",
-                Errors = errors
-            };
-
-            context.Result = new BadRequestObjectResult(errorResponse);
-        }
+        context.Result = new BadRequestObjectResult(errorResponse);
     }
 
-    public void OnActionExecuted(ActionExecutedContext context)
-    {
-        // Ничего не делаем после выполнения действия
-    }
+    public void OnActionExecuted(ActionExecutedContext context) { }
 }

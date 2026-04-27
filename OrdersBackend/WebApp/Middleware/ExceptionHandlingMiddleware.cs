@@ -4,6 +4,9 @@ using WebApp.Responses;
 
 namespace WebApp.Middleware;
 
+/// <summary>
+/// Мидлварь для перехвата исключений
+/// </summary>
 public class ExceptionHandlingMiddleware
 {
     private readonly RequestDelegate _next;

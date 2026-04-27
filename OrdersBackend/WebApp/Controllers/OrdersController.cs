@@ -15,6 +15,10 @@ public class OrdersController : ControllerBase
 {
     private readonly IOrderService _orderService;
 
+    /// <summary>
+    /// .ctor
+    /// </summary>
+    /// <param name="orderService"></param>
     public OrdersController(IOrderService orderService)
     {
         _orderService = orderService;

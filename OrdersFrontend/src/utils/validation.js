@@ -38,6 +38,13 @@ export const validateField = (value, rules) => {
         }
         break;
 
+      case VALIDATION_RULES.MAX_VALUE:
+        const maxNum = parseFloat(value);
+        if (!isNaN(maxNum) && maxNum > rule.value) {
+          errors.push(`Значение не должно превышать ${rule.value}`);
+        }
+        break;
+
       default:
         break;
     }
@@ -92,7 +99,8 @@ export const validateOrderForm = (formData) => {
   // Валидация веса груза
   const weightErrors = validateField(formData.weight, [
     { type: VALIDATION_RULES.REQUIRED },
-    { type: VALIDATION_RULES.POSITIVE_NUMBER }
+    { type: VALIDATION_RULES.POSITIVE_NUMBER },
+    { type: VALIDATION_RULES.MAX_VALUE, value: 1000000 }
   ]);
   if (weightErrors.length > 0) {
     errors.weight = weightErrors;

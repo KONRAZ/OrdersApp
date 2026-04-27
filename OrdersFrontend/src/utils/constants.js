@@ -3,7 +3,8 @@ export const VALIDATION_RULES = {
   REQUIRED: 'required',
   MIN_LENGTH: 'minLength',
   MAX_LENGTH: 'maxLength',
-  POSITIVE_NUMBER: 'positiveNumber'
+  POSITIVE_NUMBER: 'positiveNumber',
+  MAX_VALUE: 'maxValue'
 };
 
 export const ERROR_MESSAGES = {

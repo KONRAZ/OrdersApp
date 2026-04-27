@@ -5,15 +5,21 @@ using Infrastructure.Repositories;
 
 namespace Application.Services;
 
+/// <inheritdoc cref="IOrderService"/>
 public class OrderService : IOrderService
 {
     private readonly IOrderRepository _orderRepository;
 
+    /// <summary>
+    /// .ctor
+    /// </summary>
+    /// <param name="orderRepository"></param>
     public OrderService(IOrderRepository orderRepository)
     {
         _orderRepository = orderRepository;
     }
 
+    /// <inheritdoc/>
     public async Task<OrderDto> CreateOrderAsync(CreateOrderDto createOrderDto, CancellationToken cancellationToken)
     {
         var order = new Order(
@@ -30,12 +36,14 @@ public class OrderService : IOrderService
         return MapToOrderDto(createdOrder);
     }
 
+    /// <inheritdoc/>
     public async Task<IEnumerable<OrderDto>> GetAllOrdersAsync(CancellationToken cancellationToken)
     {
         var orders = await _orderRepository.GetAllAsync(cancellationToken);
         return orders.Select(MapToOrderDto);
     }
 
+    /// <inheritdoc/>
     public async Task<OrderDto?> GetOrderByIdAsync(int id, CancellationToken cancellationToken)
     {
         var order = await _orderRepository.GetByIdAsync(id, cancellationToken);

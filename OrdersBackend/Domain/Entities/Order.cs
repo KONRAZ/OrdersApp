@@ -2,6 +2,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.Entities;
 
+/// <summary>
+/// Заказ
+/// </summary>
 [Table("order")]
 public class Order
 {

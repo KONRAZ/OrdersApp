@@ -226,7 +226,6 @@ FodyWeavers.xsd
 *.ldf
 
 # Application specific
-appsettings.Development.json
 appsettings.Local.json
 
 # Test results

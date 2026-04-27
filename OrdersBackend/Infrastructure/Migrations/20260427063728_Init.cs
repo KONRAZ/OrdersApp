@@ -23,7 +23,7 @@ namespace Infrastructure.Migrations
                 MINVALUE 1 
                 NO MAXVALUE 
                 NO CYCLE 
-                CACHE 1000");
+                CACHE 10");
             
             migrationBuilder.CreateTable(
                 name: "order",

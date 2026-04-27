@@ -70,7 +70,7 @@ public class Order
         if (weight <= 0)
             throw new ArgumentException("Weight must be positive");
         
-        if (pickupDate < DateTime.UtcNow)
+        if (pickupDate.Date < DateTime.Today)
             throw new ArgumentException("Pickup date cannot be in the past");
         
         Weight = weight;

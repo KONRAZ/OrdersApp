@@ -220,7 +220,75 @@ const OrderForm = ({
       case 'view':
         return (
           <div className={styles.viewForm}>
-            <p>Форма просмотра заказа будет реализована на следующем этапе</p>
+            {orderData && Object.keys(orderData).length > 0 ? (
+              <div className={styles.orderDetails}>
+                <div className={styles.orderInfo}>
+                  <div className={styles.infoHeader}>
+                    <h3 className={styles.orderNumber}>{orderData.orderNumber}</h3>
+                    <span className={styles.orderStatus}>Создан</span>
+                  </div>
+                  <div className={styles.infoDates}>
+                    <div className={styles.dateItem}>
+                      <span className={styles.dateLabel}>Дата создания:</span>
+                      <span className={styles.dateValue}>
+                        {new Date(orderData.createdAt).toLocaleDateString('ru-RU')}
+                      </span>
+                    </div>
+                    <div className={styles.dateItem}>
+                      <span className={styles.dateLabel}>Дата забора:</span>
+                      <span className={styles.dateValue}>
+                        {new Date(orderData.pickupDate).toLocaleDateString('ru-RU')}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className={styles.routeInfo}>
+                  <h4 className={styles.sectionTitle}>Маршрут доставки</h4>
+                  <div className={styles.routeGrid}>
+                    <div className={styles.location}>
+                      <div className={styles.locationHeader}>
+                        <span className={styles.locationIcon}>📍</span>
+                        <span className={styles.locationTitle}>Отправитель</span>
+                      </div>
+                      <div className={styles.locationDetails}>
+                        <div className={styles.city}>{orderData.senderCity}</div>
+                        <div className={styles.address}>{orderData.senderAddress}</div>
+                      </div>
+                    </div>
+                    
+                    <div className={styles.routeArrow}>
+                      <span className={styles.arrow}>→</span>
+                    </div>
+                    
+                    <div className={styles.location}>
+                      <div className={styles.locationHeader}>
+                        <span className={styles.locationIcon}>📍</span>
+                        <span className={styles.locationTitle}>Получатель</span>
+                      </div>
+                      <div className={styles.locationDetails}>
+                        <div className={styles.city}>{orderData.recipientCity}</div>
+                        <div className={styles.address}>{orderData.recipientAddress}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className={styles.cargoInfo}>
+                  <h4 className={styles.sectionTitle}>Информация о грузе</h4>
+                  <div className={styles.cargoDetails}>
+                    <div className={styles.cargoItem}>
+                      <span className={styles.cargoLabel}>Вес груза:</span>
+                      <span className={styles.cargoValue}>{orderData.cargoWeight} кг</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className={styles.emptyForm}>
+                <p>Данные заказа не загружены</p>
+              </div>
+            )}
           </div>
         );
       case 'empty':

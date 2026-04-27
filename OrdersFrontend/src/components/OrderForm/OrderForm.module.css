@@ -48,7 +48,186 @@
   flex-shrink: 0;
 }
 
-.viewForm,
+.viewForm {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.orderDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 0.5rem;
+}
+
+.orderInfo {
+  background-color: var(--gray-50);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  border: 1px solid var(--gray-200);
+}
+
+.infoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--gray-300);
+}
+
+.orderNumber {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.orderStatus {
+  background-color: var(--success-color);
+  color: var(--white);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.infoDates {
+  display: flex;
+  gap: 2rem;
+}
+
+.dateItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dateLabel {
+  font-size: var(--font-size-sm);
+  color: var(--gray-500);
+  font-weight: 500;
+}
+
+.dateValue {
+  font-size: var(--font-size-base);
+  color: var(--gray-800);
+  font-weight: 500;
+}
+
+.routeInfo {
+  background-color: var(--white);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  border: 1px solid var(--gray-200);
+}
+
+.sectionTitle {
+  margin: 0 0 1rem 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.routeGrid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.location {
+  background-color: var(--gray-50);
+  border-radius: var(--border-radius-md);
+  padding: 1rem;
+  border: 1px solid var(--gray-200);
+}
+
+.locationHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.locationIcon {
+  font-size: 1.2rem;
+}
+
+.locationTitle {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.locationDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.city {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.address {
+  font-size: var(--font-size-sm);
+  color: var(--gray-600);
+  line-height: 1.4;
+}
+
+.routeArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+.arrow {
+  font-size: 2rem;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.cargoInfo {
+  background-color: var(--white);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  border: 1px solid var(--gray-200);
+}
+
+.cargoDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cargoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background-color: var(--gray-50);
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--gray-200);
+}
+
+.cargoLabel {
+  font-size: var(--font-size-base);
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.cargoValue {
+  font-size: var(--font-size-base);
+  color: var(--gray-800);
+  font-weight: 600;
+}
+
 .emptyForm {
   display: flex;
   flex-direction: column;
@@ -90,6 +269,79 @@
   
   .formActions {
     justify-content: center;
+  }
+  
+  /* Адаптивность для формы просмотра */
+  .orderDetails {
+    gap: 1.5rem;
+    padding: 0.25rem;
+  }
+  
+  .orderInfo,
+  .routeInfo,
+  .cargoInfo {
+    padding: 1rem;
+  }
+  
+  .infoHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .infoDates {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .routeGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .routeArrow {
+    display: none;
+  }
+  
+  .location {
+    margin-bottom: 1rem;
+  }
+  
+  .location:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .formContainer {
+    padding: 0.75rem;
+  }
+  
+  .createForm {
+    gap: 1rem;
+  }
+  
+  .formGrid {
+    gap: 0.75rem;
+  }
+  
+  /* Дополнительная адаптивность для мобильных */
+  .orderDetails {
+    gap: 1rem;
+  }
+  
+  .orderInfo,
+  .routeInfo,
+  .cargoInfo {
+    padding: 0.75rem;
+  }
+  
+  .orderNumber {
+    font-size: var(--font-size-lg);
+  }
+  
+  .sectionTitle {
+    font-size: var(--font-size-base);
   }
 }
 

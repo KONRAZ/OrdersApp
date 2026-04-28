@@ -53,21 +53,58 @@ public class Order
     /// </summary>
     public DateTime CreatedAt { get; set; }
 
+    /// <summary>
+    /// .ctor
+    /// </summary>
+    public Order()
+    {
+    }
+
+    /// <summary>
+    /// .ctor
+    /// </summary>
+    /// <param name="senderCity"></param>
+    /// <param name="senderAddress"></param>
+    /// <param name="recipientCity"></param>
+    /// <param name="recipientAddress"></param>
+    /// <param name="weight"></param>
+    /// <param name="pickupDate"></param>
     public Order(string senderCity, string senderAddress, string recipientCity, 
                 string recipientAddress, decimal weight, DateTime pickupDate)
     {
-        SenderCity = senderCity ?? throw new ArgumentNullException(nameof(senderCity));
-        SenderAddress = senderAddress ?? throw new ArgumentNullException(nameof(senderAddress));
-        RecipientCity = recipientCity ?? throw new ArgumentNullException(nameof(recipientCity));
-        RecipientAddress = recipientAddress ?? throw new ArgumentNullException(nameof(recipientAddress));
+        ValidateOrderData(senderCity, senderAddress, recipientCity, recipientAddress, weight, pickupDate);
         
-        if (string.IsNullOrWhiteSpace(SenderCity))
+        SenderCity = senderCity;
+        SenderAddress = senderAddress;
+        RecipientCity = recipientCity;
+        RecipientAddress = recipientAddress;
+        Weight = weight;
+        PickupDate = pickupDate.Kind == DateTimeKind.Unspecified ? DateTime.SpecifyKind(pickupDate, DateTimeKind.Utc) : pickupDate.ToUniversalTime();
+        CreatedAt = DateTime.UtcNow;
+    }
+
+    /// <summary>
+    /// Валидация данных заказа
+    /// </summary>
+    private static void ValidateOrderData(string senderCity, string senderAddress, string recipientCity, 
+                                        string recipientAddress, decimal weight, DateTime pickupDate)
+    {
+        if (senderCity == null)
+            throw new ArgumentNullException(nameof(senderCity));
+        if (senderAddress == null)
+            throw new ArgumentNullException(nameof(senderAddress));
+        if (recipientCity == null)
+            throw new ArgumentNullException(nameof(recipientCity));
+        if (recipientAddress == null)
+            throw new ArgumentNullException(nameof(recipientAddress));
+        
+        if (string.IsNullOrWhiteSpace(senderCity))
             throw new ArgumentException("Sender city cannot be empty");
-        if (string.IsNullOrWhiteSpace(SenderAddress))
+        if (string.IsNullOrWhiteSpace(senderAddress))
             throw new ArgumentException("Sender address cannot be empty");
-        if (string.IsNullOrWhiteSpace(RecipientCity))
+        if (string.IsNullOrWhiteSpace(recipientCity))
             throw new ArgumentException("Recipient city cannot be empty");
-        if (string.IsNullOrWhiteSpace(RecipientAddress))
+        if (string.IsNullOrWhiteSpace(recipientAddress))
             throw new ArgumentException("Recipient address cannot be empty");
         
         if (weight <= 0)
@@ -75,10 +112,6 @@ public class Order
         
         if (pickupDate.Date < DateTime.Today)
             throw new ArgumentException("Pickup date cannot be in the past");
-        
-        Weight = weight;
-        PickupDate = pickupDate.Kind == DateTimeKind.Unspecified ? DateTime.SpecifyKind(pickupDate, DateTimeKind.Utc) : pickupDate.ToUniversalTime();
-        CreatedAt = DateTime.UtcNow;
     }
 
     // Устанавливаем номер заказа извне
